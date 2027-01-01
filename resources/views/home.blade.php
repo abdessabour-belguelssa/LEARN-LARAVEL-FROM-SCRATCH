@@ -1,2 +1,5 @@
-<h1>test : {{ $t ?? ''}}</h1>
-<h1>category : {{ $category ?? " "}}</h1>
+@extends('layouts.main')
+@section('content')
+<h1>Page Home</h1>
+<p>this page are responsive</p>
+@endsection

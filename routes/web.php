@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route ;
 use App\Http\Controllers\ProductController ;
+use App\Http\Controllers\AdminController ;
 Route::prefix('shop')->name('shop.')->group(function(){
     // !==================BEGIN======================
     Route::get('/',function(){
@@ -49,3 +50,9 @@ Route::get('/info' , [ProductController::class , "info"]);
 // and this syntax ?? mean if the left side null we execute left side example :($name ?? 'default value')
 // we learn how to pass data from route and redirect to controller for statments & operation this let web more clean and easy to debug
 // (in this page comparete between the previous code and lines {44,45,46})
+// !==========layout=========
+Route::prefix('admin')->name('admin.')->group(function(){
+Route::get("/home",[AdminController::class ,'home'])->name('home');
+Route::get("/about",[AdminController::class ,'about'])->name('about');
+Route::get("/contact",[AdminController::class ,'contact'])->name('contact');
+});
