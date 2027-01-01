@@ -1,13 +1,2 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>HOME</h1>
-    <a href="{{ route( 'contact' )}}">contact</a>
-    <a href="{{ route( 'shop.latest' )}}">latest</a>
-</body>
-</html>
+<h1>test : {{ $t ?? ''}}</h1>
+<h1>category : {{ $category ?? " "}}</h1>

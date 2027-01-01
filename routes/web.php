@@ -1,59 +1,51 @@
 <?php
-use illuminate\Support\Facades\Route ;
-Route::get("/", function(){
-    return view('home');
-});
-Route::get("/about", function(){
-    return "welcome to about";
-});
-Route::get("/products",function(){
-   return "Products List" ;
-});
-Route::post("/products",function(){
-   return "Product Created" ;
-});
-Route::get("/categories/{category}" , function($category){
-    return "category : $category " ;
-});
-Route::get("/prod/{id?}" , function($id =null){
-    return $id ? "Category  : $id " : "All Categories" ;
-});
-Route::get('/URI/contact' ,function(){
-    return view("contact");
-})->name('contact');
-// ?===============GROUPED===============
-// ?===================ROUTES============
-// ?======================prefix()=======
-// !======= ======= ========Problem To Name All Routes Manually===== ========
-// ?=============== Solution add name after prefix===============
-// ?alert : name() don't change URI change only names of  Routes.
 
-Route::prefix("shop")->name("shop.")->group(function(){
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route ;
+use App\Http\Controllers\ProductController ;
+Route::prefix('shop')->name('shop.')->group(function(){
+    // !==================BEGIN======================
+    Route::get('/',function(){
+        return view("shop") ;
+    })->name("index") ;
+    Route::get('/products',
+    [ProductController::class , 'index'])
+    ->name("products.index") ;
 
-    Route::get('/products' , function(){
-        return "products";
-    })->name("products");
-    Route::get('/categories' , function(){
-        return "categories";
-    })->name("categories");
-    Route::get('/latest' , function(){
-        return "latest";
-    })->name("latest");
-
+    // ?========================================
+    Route::post('/products',function(){ // they will return page Expired (419) cause CSRF we just testing
+        return 'Product Created';
+    })->name("products.store") ;
+    // ?========================================
+    Route::get('/products/latest',function(){
+        return 'latest products';
+    })->name("products.latest") ;
+    // ?========================================
+    // Route::get('/products/details',function(Request $request){
+        // $id = $request->query("id") ;
+        // return   "Product ID : $id" ;
+    // })->name("products.show")->whereNumber("id") ; // this whereNumber work only when u use it with route parm not with query
+    // ?========================================
+    Route::get("/product/details/{id}" ,function($id){
+        return $id ? "product Detail for id : $id " : "enter id in url " ;
+    })->name("product.show")->whereNumber('id');
+    // ?========================================
+    Route::get('/categories',function(Request $request){
+        $category = $request->query("category");
+        return "Category : $category";
+    })->name("categories.show")->whereAlpha("category") ;
+    // ?========================================
+    Route::get("/search" , function(Request $request){
+        $term = $request->query("term");
+        return $term ? "Search: $term " : "Empty Search" ;
+   })->name("search")->whereAlphaNumeric("term");
+   // !==================END======================
 });
-// !======= ======= ========Problem params maybe not like what we want ===== ========
-// ?=============== Solution add Constraints  after last name===============
-// ===============
-Route::get("/Number/{num?}",function($num = null){
-    return "we should get Only number : $num" ;
-})->name("number")->whereNumber("num");
-// ===============
-Route::get("Alpha/{string}" , function($string){
-    return "we should get Only string : $string" ;
-})->whereAlpha("string");
-// ===============
-Route::get("Both/{AlphaNumber?}" , function($AlphaNumber=null){
-    return "we should get Only string || number : $AlphaNumber" ;
-})->whereAlphaNumeric("AlphaNumber");
-// ! =======Route Matching ? ========
-//?! Static Routes {{ before }} Dynamic Routes
+Route::get('/test/{t?}', [ProductController::class , 'test'])->WhereNumber('t');
+Route::get('/categories/{category}', [ProductController::class , 'category'])->WhereAlpha('category');
+Route::get('/info' , [ProductController::class , "info"]);
+// what news
+// we learn how to use controller and what is it for under stand look to {{page home.blade.php}} && {{productController}}
+// and this syntax ?? mean if the left side null we execute left side example :($name ?? 'default value')
+// we learn how to pass data from route and redirect to controller for statments & operation this let web more clean and easy to debug
+// (in this page comparete between the previous code and lines {44,45,46})
